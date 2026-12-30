@@ -93,8 +93,13 @@ const projectData={
     intro:'A modern and elegant fragrance storefront with a clean interface, smooth navigation and responsive design.',
     stack:['HTML','CSS','JavaScript','Firebase'],role:'Frontend Development, UI Design',duration:'2026',
     features:['Product catalogue & details','Shopping bag & wishlist','Firebase authentication','Responsive design','Smooth navigation','Fragrance collections'],
-    image:'velorr.webp',size:'1670,942',crop:'730,108,880,455',
-    previews:[['Homepage','691,770,223,140'],['Product Details','922,770,223,140'],['Gift Edit','1153,770,222,140'],['Shopping Bag','1382,770,231,140']]
+    heroImage:'velorr-home.jpg',
+    previews:[
+      ['Homepage',null,'velorr-home.jpg'],
+      ['Product Details',null,'velorr-product.jpg'],
+      ['Shopping Bag',null,'velorr-bag.jpg'],
+      ['Login & Auth',null,'velorr-login.jpg']
+    ]
   },
   quickbook:{
     title:'QuickBook',subtitle:'Income & Expense Manager · Concept',
@@ -124,73 +129,73 @@ const projectData={
 const shot=(image,crop,size,alt)=>'<div class="shot" data-image="'+image+'" data-crop="'+crop+'" data-size="'+size+'" role="img" aria-label="'+alt+'"></div>';
 const projectContent=$('#project-content'),projectView=$('#project-view'),main=$('#main');
 const imageDialog=$('#image-dialog');
-function openPreview(p,label,crop){$('#expanded-image').innerHTML=shot(p.image,crop,p.size,label);initShots(imageDialog);imageDialog.showModal()}
+function openPreview(p,label,crop,file){
+  $('#expanded-image').innerHTML=file
+    ?'<img class="expanded-img" src="assets/'+file+'" alt="'+label+'">'
+    :shot(p.image,crop,p.size,label);
+  initShots(imageDialog);imageDialog.showModal();
+}
 function displayProject(id){
   const p=projectData[id],links=cfg.projects[id]||{};
   if(!p)return false;
   const actions=[links.live?'<a class="button primary" target="_blank" rel="noopener" href="'+links.live+'">Live Demo ↗</a>':'',links.source?'<a class="button outline" target="_blank" rel="noopener" href="'+links.source+'">Source Code ↗</a>':''].filter(Boolean).join('');
-  projectContent.innerHTML='<div class="project-hero"><div><span class="project-kicker">Project</span><h1>'+p.title+'</h1><h2>'+p.subtitle+'</h2><p>'+p.intro+'</p><div class="actions">'+(actions||'<span class="unavailable">Project links not yet added.</span>')+'</div></div><div class="project-showcase">'+shot(p.image,p.crop,p.size,p.title+' preview')+'</div></div><div class="project-meta"><div><h3>Tech Stack</h3><div class="tags">'+p.stack.map(s=>'<span>'+s+'</span>').join('')+'</div></div><div><h3>My Role</h3><p>'+p.role+'</p></div><div><h3>Status / Duration</h3><p>'+p.duration+'</p></div></div><div class="project-bottom"><div class="features"><h3>Key Features</h3><ul class="checks">'+p.features.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div class="previews"><h3>Design previews</h3><div class="gallery">'+p.previews.map(([label,crop],i)=>'<button data-preview="'+i+'" aria-label="Enlarge '+label+'">'+shot(p.image,crop,p.size,label)+'<span>'+label+'</span></button>').join('')+'</div></div></div>';
+  const showcase=p.heroImage
+    ?'<img class="project-img" src="assets/'+p.heroImage+'" alt="'+p.title+' preview">'
+    :shot(p.image,p.crop,p.size,p.title+' preview');
+  const galleryHtml=p.previews.map(([label,crop,file],i)=>{
+    const thumb=file
+      ?'<img class="preview-img" src="assets/'+file+'" alt="'+label+'" loading="lazy" decoding="async">'
+      :shot(p.image,crop,p.size,label);
+    return '<button data-preview="'+i+'" aria-label="Enlarge '+label+'">'+thumb+'<span>'+label+'</span></button>';
+  }).join('');
+  projectContent.innerHTML='<div class="project-hero"><div><span class="project-kicker">Project</span><h1>'+p.title+'</h1><h2>'+p.subtitle+'</h2><p>'+p.intro+'</p><div class="actions">'+(actions||'<span class="unavailable">Project links not yet added.</span>')+'</div></div><div class="project-showcase">'+showcase+'</div></div><div class="project-meta"><div><h3>Tech Stack</h3><div class="tags">'+p.stack.map(s=>'<span>'+s+'</span>').join('')+'</div></div><div><h3>My Role</h3><p>'+p.role+'</p></div><div><h3>Status / Duration</h3><p>'+p.duration+'</p></div></div><div class="project-bottom"><div class="features"><h3>Key Features</h3><ul class="checks">'+p.features.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div class="previews"><h3>Design previews</h3><div class="gallery">'+galleryHtml+'</div></div></div>';
   initShots(projectContent);
-  $$('[data-preview]',projectContent).forEach(b=>b.addEventListener('click',()=>{const [label,crop]=p.previews[Number(b.dataset.preview)];openPreview(p,label,crop)}));
+  $$('[data-preview]',projectContent).forEach(b=>b.addEventListener('click',()=>{const [label,crop,file]=p.previews[Number(b.dataset.preview)];openPreview(p,label,crop,file)}));
   main.hidden=true;projectView.hidden=false;document.title=p.title+' — Uday Limbadiya';window.scrollTo({top:0,behavior:'instant'});setActive('work');updateHeaderState();return true
 }
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ptOverlay=$('#page-transition'), ptLabel=$('#pt-label');
 const sectionLabels={home:'Home',about:'About',work:'Work',certificates:'Certificates',resume:'Resume',contact:'Contact'};
 let ptTimerA=0, ptTimerB=0;
 function runPageTransition(label, swapFn){
-  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!ptOverlay||!ptLabel||reduceMotion){swapFn();return}
   clearTimeout(ptTimerA);clearTimeout(ptTimerB);
   ptOverlay.classList.remove('is-entering','is-leaving');
   ptLabel.textContent=label;
-  // Force reflow so transform resets cleanly to bottom before entering
   void ptOverlay.offsetHeight;
   ptOverlay.classList.add('is-entering');
   ptTimerA=setTimeout(()=>{
     swapFn();
     ptTimerB=setTimeout(()=>{
-      ptOverlay.classList.remove('is-entering');
-      ptOverlay.classList.add('is-leaving');
-      ptTimerA=setTimeout(()=>{
-        ptOverlay.classList.remove('is-leaving');
-      },520);
+      ptOverlay.classList.replace('is-entering','is-leaving');
+      ptTimerA=setTimeout(()=>ptOverlay.classList.remove('is-leaving'),520);
     },260);
   },470);
+}
+function showMain(id, scrollFn){
+  main.hidden=false;projectView.hidden=true;
+  document.title='Uday Limbadiya — Web & App Developer';
+  if(scrollFn)scrollFn();
+  setActive(id);updateHeaderState();
 }
 function setActive(id){$$('#nav a').forEach(a=>{const active=a.hash==='#'+id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 function navigate(isInitial=false){
   const hash=location.hash.slice(1)||'home';
   const wasProject=!projectView.hidden;
-  const isProject=hash.startsWith('project/')&&Boolean(projectData[hash.split('/')[1]]);
+  const projectId=hash.startsWith('project/')&&projectData[hash.split('/')[1]]?hash.split('/')[1]:'';
   if(isInitial){
-    if(isProject){displayProject(hash.split('/')[1]);return}
-    main.hidden=false;projectView.hidden=true;document.title='Uday Limbadiya — Web & App Developer';
+    if(projectId){displayProject(projectId);return}
     if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-    window.scrollTo({top:0,behavior:'instant'});
-    setActive('home');
-    updateHeaderState();
+    showMain('home',()=>window.scrollTo({top:0,behavior:'instant'}));
     return;
   }
-  if(isProject){
-    const id=hash.split('/')[1];
-    runPageTransition(projectData[id].title,()=>displayProject(id));
-    return;
-  }
-  const destination=document.getElementById(hash)||$('#home');
+  if(projectId){runPageTransition(projectData[projectId].title,()=>displayProject(projectId));return}
+  const dest=document.getElementById(hash)||$('#home');
   if(wasProject){
-    const label=sectionLabels[destination.id]||'Work';
-    runPageTransition(label,()=>{
-      main.hidden=false;projectView.hidden=true;document.title='Uday Limbadiya — Web & App Developer';
-      destination.scrollIntoView({behavior:'instant'});
-      setActive(destination.id);
-      updateHeaderState();
-    });
+    runPageTransition(sectionLabels[dest.id]||'Work',()=>showMain(dest.id,()=>dest.scrollIntoView({behavior:'instant'})));
     return;
   }
-  main.hidden=false;projectView.hidden=true;document.title='Uday Limbadiya — Web & App Developer';
-  if(location.hash)requestAnimationFrame(()=>destination.scrollIntoView({behavior:'smooth'}));
-  setActive(destination.id);
-  updateHeaderState();
+  showMain(dest.id,location.hash?()=>requestAnimationFrame(()=>dest.scrollIntoView({behavior:'smooth'})):null);
 }
 if('scrollRestoration'in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>navigate(false));
@@ -200,15 +205,9 @@ window.addEventListener('resize',updateHeaderState,{passive:true});
 
 // Dennis Snellenberg–style scroll-reactive continuous marquee name + subtle portrait parallax
 (function initHeroMotion(){
-  const track=$('#hero-marquee-track');
-  const photo=$('.hero-photo');
+  const track=$('#hero-marquee-track'), photo=$('.hero-photo');
   if(!track)return;
-  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let xPercent=0;
-  let direction=-1; // -1 scrolls left initially, flips smoothly with scroll direction
-  let velocity=0;
-  let lastScrollY=window.scrollY;
-  let lastTime=performance.now();
+  let xPercent=0, direction=-1, velocity=0, lastScrollY=window.scrollY, lastTime=performance.now();
 
   window.addEventListener('scroll',()=>{
     const y=window.scrollY;
@@ -246,9 +245,7 @@ window.addEventListener('resize',updateHeaderState,{passive:true});
   if(!canvas)return;
   const ctx=canvas.getContext('2d');
   if(!ctx)return;
-  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const dpr=Math.min(window.devicePixelRatio||1,3);
-  const size=64;
+  const dpr=Math.min(window.devicePixelRatio||1,3), size=64;
   canvas.width=size*dpr;
   canvas.height=size*dpr;
   ctx.scale(dpr,dpr);
@@ -351,6 +348,6 @@ if('IntersectionObserver'in window){
   $$('main>section').forEach(s=>observer.observe(s))
 }
 const certDialog=$('#certificate-dialog');
-const certs={skillquest:['SkillQuest – Generative AI Literacy','Simplilearn SkillUp · Certificate number 71962905. The displayed artwork is a design preview; add your official certificate PDF or verification URL before publishing.'],google:['Google Cloud Career Readiness','The supplied portfolio design includes this certificate mockup. Add your official certificate or verification URL before presenting it as earned.'],microsoft:['Microsoft Learn Student Ambassador','The supplied portfolio design includes this certificate mockup. Add your official credential or verification URL before presenting it as earned.']};
+const certs={skillquest:['SkillQuest – Generative AI Literacy','Simplilearn SkillUp · Certificate number 71962905. The displayed artwork is a design preview; add your official certificate PDF or verification URL before publishing.'],hackerrank:['CSS (Basic) – Certificate of Accomplishment','HackerRank · Earned on 30 Dec, 2026 · Certificate ID: AD7A733EF54B. Presented to Uday Limbadiya for passing the HackerRank CSS (Basic) skill certification test (signed by Harishankaran K, CTO, HackerRank).'],hackerrankJs:['JavaScript (Basic) – Certificate of Accomplishment','HackerRank · Earned on 30 Dec, 2026 · Certificate ID: D474E0C81378. Presented to Uday Limbadiya for passing the HackerRank JavaScript (Basic) skill certification test (signed by Harishankaran K, CTO, HackerRank).']};
 $$('[data-certificate]').forEach(b=>b.addEventListener('click',()=>{const [title,detail]=certs[b.dataset.certificate];$('#certificate-title').textContent=title;$('#certificate-text').textContent=detail;certDialog.showModal()}));
 $$('dialog').forEach(d=>{$('.close-dialog',d).addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})});

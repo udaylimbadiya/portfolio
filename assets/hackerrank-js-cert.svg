@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 908 584" width="908" height="584" role="img" aria-label="HackerRank JavaScript (Basic) Certificate of Accomplishment presented to Uday Limbadiya">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="908" height="584" rx="18"/>
+    </clipPath>
+    <pattern id="guilloche" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M0 32 Q16 0 32 32 T64 32" fill="none" stroke="#e4e4e4" stroke-width="1"/>
+      <path d="M0 32 Q16 64 32 32 T64 32" fill="none" stroke="#e4e4e4" stroke-width="1"/>
+      <path d="M32 0 Q0 16 32 32 T32 64" fill="none" stroke="#ebebeb" stroke-width="0.9"/>
+      <path d="M32 0 Q64 16 32 32 T32 64" fill="none" stroke="#ebebeb" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Outer guilloche frame -->
+    <rect x="0" y="0" width="908" height="584" fill="#fafafa"/>
+    <rect x="0" y="0" width="908" height="584" fill="url(#guilloche)" opacity="0.85"/>
+
+    <!-- Clean inner certificate card -->
+    <rect x="28" y="26" width="852" height="532" rx="14" fill="#ffffff" stroke="#dedede" stroke-width="1.5"/>
+
+    <!-- HackerRank seal emblem -->
+    <g transform="translate(454 88)">
+      <circle r="33" fill="#ffffff" stroke="#1b1e23" stroke-width="2"/>
+      <circle r="29" fill="none" stroke="#1b1e23" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+      <circle r="22" fill="#0d1117"/>
+      <!-- H glyph -->
+      <path d="M-11 -9 H-6.5 V-1.8 H-0.5 V-9 H4 V9 H-0.5 V1.8 H-6.5 V9 H-11 Z" fill="#ffffff"/>
+      <!-- Green HackerRank cursor block -->
+      <rect x="5.5" y="-6.5" width="7" height="13" fill="#00ea64" rx="0.8"/>
+    </g>
+
+    <!-- Title -->
+    <text x="454" y="172" text-anchor="middle" fill="#181c20" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" letter-spacing="-0.4">Certificate of Accomplishment</text>
+
+    <!-- Dark ribbon banner with diamond ends -->
+    <g transform="translate(0 202)">
+      <polygon points="246,19 266,0 286,19 266,38" fill="#1a1d2e"/>
+      <polygon points="274,19 286,7 298,19 286,31" fill="#ffffff"/>
+      <polygon points="622,19 642,0 662,19 642,38" fill="#1a1d2e"/>
+      <polygon points="610,19 622,7 634,19 622,31" fill="#ffffff"/>
+      <polygon points="282,0 626,0 607,19 626,38 282,38 301,19" fill="#1a1d2e"/>
+      <text x="454" y="25" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="0.4">JavaScript (Basic)</text>
+    </g>
+
+    <!-- Recipient section -->
+    <text x="454" y="294" text-anchor="middle" fill="#5e646c" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="500" letter-spacing="2.4">PRESENTED TO</text>
+    <text x="454" y="346" text-anchor="middle" fill="#23272c" font-family="'Brush Script MT', 'Segoe Script', 'Snell Roundhand', Georgia, serif" font-size="38" font-style="italic" font-weight="400">Uday Limbadiya</text>
+    <line x1="184" y1="360" x2="724" y2="360" stroke="#3c4043" stroke-width="1.4"/>
+
+    <text x="454" y="394" text-anchor="middle" fill="#636970" font-family="Arial, Helvetica, sans-serif" font-size="13.5">The bearer of this certificate has passed the HackerRank skill certification test</text>
+
+    <!-- Bottom left: Date and Certificate ID -->
+    <text x="228" y="486" text-anchor="middle" fill="#5f656d" font-family="Arial, Helvetica, sans-serif" font-size="13.5">Earned on: <tspan fill="#1f2328" font-weight="700">30 Dec, 2026</tspan></text>
+    <text x="228" y="510" text-anchor="middle" fill="#5f656d" font-family="Arial, Helvetica, sans-serif" font-size="11.5" letter-spacing="0.4">ID: D474E0C81378</text>
+
+    <!-- Bottom right: Signature and CTO -->
+    <g transform="translate(658 456)" fill="none" stroke="#3a3d40" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-36 12 C-39 -2 -34 -16 -28 -14 C-22 -12 -26 10 -34 14 C-39 17 -33 2 -23 -2 C-18 -4 -17 10 -13 6 C-9 2 -5 -12 -2 -16 C0 -19 -5 9 -1 9 C4 9 7 -1 11 4 C14 8 18 -1 22 4 C25 8 30 3 36 5 C41 6 47 5 52 6"/>
+      <path d="M-28 2 C-18 0 -8 -1 2 -1" stroke-width="1.2"/>
+    </g>
+    <text x="668" y="487" text-anchor="middle" fill="#1d2125" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="700">Harishankaran K</text>
+    <text x="668" y="509" text-anchor="middle" fill="#636970" font-family="Arial, Helvetica, sans-serif" font-size="12">CTO, HackerRank</text>
+  </g>
+</svg>
